@@ -13,3 +13,7 @@ DATA = Path("data")
 def read(suffix):
     return pd.concat([pd.read_csv(DATA / f"{prefix}{suffix}.csv").assign(league=prefix)
                       for prefix in ("M", "W")], ignore_index=True)
+
+
+def seed_number(seeds):
+    return seeds.str.extract(r"(\d+)", expand=False).astype(int)
