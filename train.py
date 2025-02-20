@@ -17,3 +17,13 @@ def read(suffix):
 
 def seed_number(seeds):
     return seeds.str.extract(r"(\d+)", expand=False).astype(int)
+
+
+def sides(games):
+    rows = []
+    for side, other in [("W", "L"), ("L", "W")]:
+        rows.append(pd.DataFrame(dict(Season=games.Season, TeamID=games[side + "TeamID"],
+                                      opponent=games[other + "TeamID"], day=games.DayNum,
+                                      margin=games[side + "Score"] - games[other + "Score"],
+                                      won=int(side == "W"))))
+    return pd.concat(rows, ignore_index=True)
