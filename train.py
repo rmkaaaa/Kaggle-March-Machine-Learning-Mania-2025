@@ -27,3 +27,9 @@ def sides(games):
                                       margin=games[side + "Score"] - games[other + "Score"],
                                       won=int(side == "W"))))
     return pd.concat(rows, ignore_index=True)
+
+
+def team_table(games, seeds):
+    df = sides(games)
+    keys = ["Season", "TeamID"]
+    teams = df.groupby(keys).agg(wins=("won", "mean"), margin=("margin", "mean"))
