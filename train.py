@@ -33,3 +33,6 @@ def team_table(games, seeds):
     df = sides(games)
     keys = ["Season", "TeamID"]
     teams = df.groupby(keys).agg(wins=("won", "mean"), margin=("margin", "mean"))
+    other = teams.margin.rename("strength").rename_axis(["Season", "opponent"])
+    linked = df.join(other, on=["Season", "opponent"])
+    teams["schedule"] = linked.groupby(keys).strength.mean()
