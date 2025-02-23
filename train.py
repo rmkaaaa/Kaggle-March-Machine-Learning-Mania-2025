@@ -36,3 +36,5 @@ def team_table(games, seeds):
     other = teams.margin.rename("strength").rename_axis(["Season", "opponent"])
     linked = df.join(other, on=["Season", "opponent"])
     teams["schedule"] = linked.groupby(keys).strength.mean()
+    late = df[df.day >= 100].groupby(keys).margin.mean()
+    teams["form"] = late.reindex(teams.index).fillna(teams.margin)
