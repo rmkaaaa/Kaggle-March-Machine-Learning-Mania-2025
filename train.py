@@ -38,3 +38,6 @@ def team_table(games, seeds):
     teams["schedule"] = linked.groupby(keys).strength.mean()
     late = df[df.day >= 100].groupby(keys).margin.mean()
     teams["form"] = late.reindex(teams.index).fillna(teams.margin)
+    ranks = seeds.assign(seed=seed_number(seeds.Seed)).set_index(keys).seed
+    teams["seed"] = ranks.reindex(teams.index).fillna(17)
+    return teams
