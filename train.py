@@ -47,3 +47,11 @@ def pairs(games):
     a, b = games.WTeamID, games.LTeamID
     return pd.DataFrame(dict(Season=games.Season, low=np.minimum(a, b), high=np.maximum(a, b),
                              y=(a < b).astype(int), league=games.league))
+
+
+def parse(ids):
+    df = ids.str.split("_", expand=True).astype(int)
+    df.columns = ["Season", "low", "high"]
+    if not df.low.lt(df.high).all():
+        raise ValueError("Expected ascending team IDs")
+    return df
