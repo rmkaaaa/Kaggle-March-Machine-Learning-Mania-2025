@@ -41,3 +41,9 @@ def team_table(games, seeds):
     ranks = seeds.assign(seed=seed_number(seeds.Seed)).set_index(keys).seed
     teams["seed"] = ranks.reindex(teams.index).fillna(17)
     return teams
+
+
+def pairs(games):
+    a, b = games.WTeamID, games.LTeamID
+    return pd.DataFrame(dict(Season=games.Season, low=np.minimum(a, b), high=np.maximum(a, b),
+                             y=(a < b).astype(int), league=games.league))
