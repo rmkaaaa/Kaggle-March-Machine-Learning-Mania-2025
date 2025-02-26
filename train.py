@@ -55,3 +55,12 @@ def parse(ids):
     if not df.low.lt(df.high).all():
         raise ValueError("Expected ascending team IDs")
     return df
+
+
+def differences(df, teams):
+    def lookup(side):
+        idx = pd.MultiIndex.from_arrays([df.Season, df[side]])
+        values = teams.reindex(idx).set_axis(df.index)
+        return values.fillna(dict(seed=17, wins=.5, margin=0, schedule=0, form=0))
+
+    return lookup("low") - lookup("high")
