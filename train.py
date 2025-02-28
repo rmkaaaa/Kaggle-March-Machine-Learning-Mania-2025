@@ -69,3 +69,10 @@ def differences(df, teams):
 def predict(x, y, z):
     model = make_pipeline(StandardScaler(with_mean=False), LogisticRegression(fit_intercept=False))
     return model.fit(x, y).predict_proba(z)[:, 1]
+
+
+def candidates(x, y, z):
+    yield "even", np.full(len(z), .5)
+    yield "wins", predict(x[["wins"]], y, z[["wins"]])
+    seed = predict(x[["seed"]], y, z[["seed"]])
+    yield "seed", seed
