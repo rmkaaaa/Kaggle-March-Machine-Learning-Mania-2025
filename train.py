@@ -64,3 +64,8 @@ def differences(df, teams):
         return values.fillna(dict(seed=17, wins=.5, margin=0, schedule=0, form=0))
 
     return lookup("low") - lookup("high")
+
+
+def predict(x, y, z):
+    model = make_pipeline(StandardScaler(with_mean=False), LogisticRegression(fit_intercept=False))
+    return model.fit(x, y).predict_proba(z)[:, 1]
