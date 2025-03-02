@@ -76,3 +76,5 @@ def candidates(x, y, z):
     yield "wins", predict(x[["wins"]], y, z[["wins"]])
     seed = predict(x[["seed"]], y, z[["seed"]])
     yield "seed", seed
+    cols = ["margin", "schedule"]
+    yield "schedule", predict(x[cols], y, z[cols])
