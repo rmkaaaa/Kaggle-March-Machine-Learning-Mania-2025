@@ -78,3 +78,5 @@ def candidates(x, y, z):
     yield "seed", seed
     cols = ["margin", "schedule"]
     yield "schedule", predict(x[cols], y, z[cols])
+    regular = list(x.columns.drop("seed"))
+    yield "regular", predict(x[regular], y, z[regular])
