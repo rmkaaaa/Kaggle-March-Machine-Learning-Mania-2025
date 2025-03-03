@@ -82,3 +82,4 @@ def candidates(x, y, z):
     yield "regular", predict(x[regular], y, z[regular])
     full = predict(x, y, z)
     yield "full", full
+    yield "blend", (full + seed) / 2
