@@ -80,3 +80,5 @@ def candidates(x, y, z):
     yield "schedule", predict(x[cols], y, z[cols])
     regular = list(x.columns.drop("seed"))
     yield "regular", predict(x[regular], y, z[regular])
+    full = predict(x, y, z)
+    yield "full", full
