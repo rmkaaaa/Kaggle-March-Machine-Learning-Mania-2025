@@ -83,3 +83,15 @@ def candidates(x, y, z):
     full = predict(x, y, z)
     yield "full", full
     yield "blend", (full + seed) / 2
+
+
+def evaluate(df, x):
+    rows = []
+    for year in range(2021, 2025):
+        past, now = df.Season < year, df.Season == year
+        for name, p in candidates(x[past], df.y[past], x[now]):
+            out = df[now].assign(p=p)
+            rows.append(dict(year=year, method=name, games=len(out),
+                             brier=brier_score_loss(out.y, p),
+                             **{k: brier_score_loss(g.y, g.p) for k, g in out.groupby("league")}))
+    return pd.DataFrame(rows)
