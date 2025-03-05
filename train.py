@@ -95,3 +95,7 @@ def evaluate(df, x):
                              brier=brier_score_loss(out.y, p),
                              **{k: brier_score_loss(g.y, g.p) for k, g in out.groupby("league")}))
     return pd.DataFrame(rows)
+
+
+def select(scores):
+    return scores[scores.year < 2024].groupby("method").brier.mean().idxmin()
