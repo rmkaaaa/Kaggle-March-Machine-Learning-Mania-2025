@@ -99,3 +99,9 @@ def evaluate(df, x):
 
 def select(scores):
     return scores[scores.year < 2024].groupby("method").brier.mean().idxmin()
+
+
+def submit(sample, pred):
+    if not sample.ID.is_unique or len(sample) != len(pred) or not np.all((pred >= 0) & (pred <= 1)):
+        raise ValueError("Invalid Stage 2 predictions")
+    sample.assign(Pred=pred).to_csv("submission.csv", index=False)
