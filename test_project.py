@@ -1,0 +1,10 @@
+import unittest
+
+import numpy as np
+import pandas as pd
+import train as t
+
+
+class BracketTests(unittest.TestCase):
+    def test_seeds(self):
+        self.assertEqual(t.seed_number(pd.Series(["X01", "Z16b"])).tolist(), [1, 16])
