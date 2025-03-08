@@ -105,3 +105,24 @@ def submit(sample, pred):
     if not sample.ID.is_unique or len(sample) != len(pred) or not np.all((pred >= 0) & (pred <= 1)):
         raise ValueError("Invalid Stage 2 predictions")
     sample.assign(Pred=pred).to_csv("submission.csv", index=False)
+
+
+def main():
+    teams = team_table(read("RegularSeasonCompactResults"), read("NCAATourneySeeds"))
+    df = pairs(read("NCAATourneyCompactResults"))
+    df = df[df.Season.between(2000, 2024)]
+    x = differences(df, teams)
+    scores = evaluate(df, x)
+    scores.to_csv("scores.csv", index=False, float_format="%.6f")
+    best = select(scores)
+    print(scores.pivot(index="method", columns="year", values="brier"), best)
+    sample = pd.read_csv(DATA / "SampleSubmissionStage2.csv")
+    future = parse(sample.ID)
+    if not future.Season.eq(2025).all():
+        raise ValueError("Unexpected season")
+    z = differences(future, teams)
+    submit(sample, next(p for name, p in candidates(x, df.y, z) if name == best))
+
+
+if __name__ == "__main__":
+    main()
