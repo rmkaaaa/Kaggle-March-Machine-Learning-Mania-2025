@@ -12,3 +12,7 @@ class BracketTests(unittest.TestCase):
     def test_order(self):
         games = pd.DataFrame(dict(Season=[2023], WTeamID=[3], LTeamID=[1], league=["W"]))
         self.assertEqual(t.pairs(games).y.iloc[0], 0)
+
+    def test_reverse(self):
+        with self.assertRaises(ValueError):
+            t.parse(pd.Series(["2025_1234_1101"]))
