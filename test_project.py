@@ -16,3 +16,9 @@ class BracketTests(unittest.TestCase):
     def test_reverse(self):
         with self.assertRaises(ValueError):
             t.parse(pd.Series(["2025_1234_1101"]))
+
+    def test_season(self):
+        pairs = t.parse(pd.Series(["2025_1101_1102"]))
+        idx = pd.MultiIndex.from_tuples([(2024, 1101), (2025, 1101)])
+        teams = pd.DataFrame({"seed": [1, 3]}, index=idx)
+        self.assertEqual(t.differences(pairs, teams).seed[0], -14)
