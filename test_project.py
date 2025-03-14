@@ -27,3 +27,8 @@ class BracketTests(unittest.TestCase):
         x = pd.DataFrame({"margin": [-1, 2, 4]})
         y = [0, 1, 1]
         np.testing.assert_allclose(t.predict(x, y, x) + t.predict(x, y, -x), 1)
+
+    def test_selection(self):
+        scores = pd.DataFrame(dict(year=[2023, 2023, 2024, 2024], method=list("abab"),
+                                   brier=[.2, .3, 1, 0]))
+        self.assertEqual(t.select(scores), "a")
