@@ -22,3 +22,8 @@ class BracketTests(unittest.TestCase):
         idx = pd.MultiIndex.from_tuples([(2024, 1101), (2025, 1101)])
         teams = pd.DataFrame({"seed": [1, 3]}, index=idx)
         self.assertEqual(t.differences(pairs, teams).seed[0], -14)
+
+    def test_symmetry(self):
+        x = pd.DataFrame({"margin": [-1, 2, 4]})
+        y = [0, 1, 1]
+        np.testing.assert_allclose(t.predict(x, y, x) + t.predict(x, y, -x), 1)
