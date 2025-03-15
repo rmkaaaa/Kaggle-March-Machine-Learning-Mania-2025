@@ -37,3 +37,8 @@ class BracketTests(unittest.TestCase):
         df = pd.read_csv("scores.csv")
         self.assertEqual(set(df.year), set(range(2021, 2025)))
         self.assertTrue(df[["M", "W"]].notna().all().all())
+
+    def test_output(self):
+        df = pd.read_csv("submission.csv")
+        self.assertTrue(df.ID.equals(pd.read_csv(t.DATA / "SampleSubmissionStage2.csv").ID))
+        self.assertTrue(df.Pred.between(0, 1).all())
