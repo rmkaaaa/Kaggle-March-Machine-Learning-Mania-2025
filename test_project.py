@@ -32,3 +32,8 @@ class BracketTests(unittest.TestCase):
         scores = pd.DataFrame(dict(year=[2023, 2023, 2024, 2024], method=list("abab"),
                                    brier=[.2, .3, 1, 0]))
         self.assertEqual(t.select(scores), "a")
+
+    def test_schedule(self):
+        df = pd.read_csv("scores.csv")
+        self.assertEqual(set(df.year), set(range(2021, 2025)))
+        self.assertTrue(df[["M", "W"]].notna().all().all())
