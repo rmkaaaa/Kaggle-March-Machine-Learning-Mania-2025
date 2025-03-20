@@ -24,4 +24,17 @@ The blend scored .1987 on the men's games and .1227 on the women's games in 2024
 
 **Итог.** На 134 играх 2024 года смесь улучшила результат относительно одного посева. После обучения по 2024 год включительно рассчитаны вероятности для 131 406 пар из Stage 2. Результаты турнира 2025 года не использовались.
 
+## Reproduce
+
+Place M and W versions of RegularSeasonCompactResults.csv, NCAATourneyCompactResults.csv, NCAATourneySeeds.csv and SecondaryTourneyCompactResults.csv (unused), plus SampleSubmissionStage2.csv under `data/`. From the repository root, use Python 3.12 in a fresh virtual environment.
+
+```sh
+python -m pip install -r requirements.txt
+shasum -a 256 -c inputs.sha256
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=1 python train.py
+python -m unittest
+```
+
+The local submission.csv stays outside Git. No leaderboard submission is included.
+
 Git author and committer dates were reconstructed retrospectively to reflect a 2025 study schedule.
